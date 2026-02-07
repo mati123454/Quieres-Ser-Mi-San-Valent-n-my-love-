@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres ser mi San Valentín?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffb6c1;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 8px;
+    }
+
+    #si {
+      background: #e91e63;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    #no {
+      background: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <img id="imagen" src="https://i.pinimg.com/736x/c6/3b/d7/c63bd7c00fd977941ca04ee0ec791f46.jpg">
+  <h1 id="texto">¿Quieres ser mi San Valentín? 💗</h1>
+
+  <button id="si" onclick="decirSi()">Sí 💕</button>
+  <button id="no" onclick="decirNo()">No 😢</button>
+</div>
+
+<script>
+  let contador = 0;
+  let tamañoSi = 1;
+
+  const imagenes = [
+    "https://i.pinimg.com/736x/c6/3b/d7/c63bd7c00fd977941ca04ee0ec791f46.jpg",
+    "https://i.pinimg.com/236x/9d/1c/00/9d1c0027a4f00acdce983110a618dc6b.jpg",
+    "https://i.pinimg.com/474x/a0/a3/8b/a0a38b0d54c2378ab959e1b06400acd0.jpg",
+    "https://i.pinimg.com/736x/4d/8f/78/4d8f78834799126aad4045a9c36a20a6.jpg",
+    "https://i.pinimg.com/originals/ab/2a/9e/ab2a9ee803d097c2e109fc48db43d79b.jpg"
+  ];
+
+  function decirNo() {
+    contador++;
+    tamañoSi += 0.25;
+    document.getElementById("si").style.transform = "scale(" + tamañoSi + ")";
+    document.getElementById("imagen").src = imagenes[contador % imagenes.length];
+  }
+
+  function decirSi() {
+    document.querySelector(".card").innerHTML = `
+      <img src="https://i.pinimg.com/736x/13/2b/4f/132b4f29589e9d3f44b446b8bc4d6b32.jpg">
+      <h1>
+        Bueno, nos vemos el 14 mi vidita 💖<br>
+        te amo 3 millones<br>
+        mamita mía 😘
+      </h1>
+    `;
+  }
+</script>
+
+</body>
+</html>
